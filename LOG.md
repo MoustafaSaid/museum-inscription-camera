@@ -291,7 +291,7 @@ iteration because it removed hot reload and device logs.
 
 | Deliverable | Where |
 |---|---|
-| 1. Git repository | `github.com/<owner>/museum-inscription-camera` (remote added at delivery) |
+| 1. Git repository | [github.com/MoustafaSaid/museum-inscription-camera](https://github.com/MoustafaSaid/museum-inscription-camera) (private; ask the owner for access) |
 | 2. `LOG.md` | this file — experiments 1–7 in order, measurements in §5 and §7, decisions in §4, dead ends in §5, gaps in §8, next steps in §9 |
 | 3. AI chat history / key prompts | [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md), verbatim prompts from the build session |
 | 4. Screen recording (< 2 min) of the app on the phone | `docs/RECORDING.md` (shot list + how it was captured); file `docs/media/demo.mp4` when recorded |
