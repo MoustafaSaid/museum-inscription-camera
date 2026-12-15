@@ -273,6 +273,11 @@ claimed; the 17 ms figure is an emulator on a desktop CPU with a synthetic camer
   3.5 h milestone split). Full text kept with the submission notes. The prompts that
   actually drove this session are transcribed verbatim in
   [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
+- **Models used:** all implementation was done in OpenCode with free models only —
+  DeepSeek V4.1 Flash Free performed the full implementation (owner-reported); the
+  delivery session ran on Muse Ember 1.1 Free (`opencode/muse-ember-1.1-free`), also
+  free. No premium models (Fable/Opus-class or paid ChatGPT models) were used; ChatGPT
+  was used only for the starter planning conversation.
 - **Code provenance:** no code was copied from an earlier project. Everything under
   `lib/`, `test/` and `tool/` was written in this repository for this task, except the
   `flutter create` template (`main.dart` shell, Android/iOS runner projects, launcher

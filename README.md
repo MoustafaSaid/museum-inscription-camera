@@ -21,10 +21,12 @@ inscription too small in frame
 **Starter planning conversation (ChatGPT):**
 <https://chatgpt.com/share/6b21257e-0150-83e9-bef1-112e131aa604>
 
-**AI models used:** coding agent **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`)
-and **DeepSeek V4.1 Flash Free** for implementation support (owner-reported); the starter
-planning chat above was held in ChatGPT. Prompts are transcribed in
-[`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
+**AI models used:** all implementation work was done in **OpenCode with free models
+only** — **DeepSeek V4.1 Flash Free** performed the full implementation (owner-reported);
+this delivery session ran on **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`),
+also a free model. No premium/top-tier models (e.g. Fable/Opus-class or paid ChatGPT
+models) were used. The starter planning chat above was held in ChatGPT. Prompts are
+transcribed in [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
 
 ## Status
 
@@ -115,7 +117,7 @@ manual ISO/shutter control, automatic perspective correction.
 - Demo recording — Drive: <https://drive.google.com/file/d/1VEHUrqsp-_hYRuQ1j30fmwDEMdIgdiQc/view?usp=sharing>
 - Demo recording — in repo: [`docs/media/demo.mp4`](docs/media/demo.mp4) (108 s)
 - Starter planning chat (ChatGPT): <https://chatgpt.com/share/6b21257e-0150-83e9-bef1-112e131aa604>
-- AI models used: **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`) and **DeepSeek V4.1 Flash Free** (owner-reported) for implementation; ChatGPT for the starter planning conversation. See [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
+- AI models used: **DeepSeek V4.1 Flash Free** (full implementation, owner-reported) and **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`), both free models via OpenCode; no premium models (Fable/Opus-class, paid ChatGPT) were used. ChatGPT was used only for the starter planning conversation. See [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
 
 ## Known constraints
 

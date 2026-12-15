@@ -9,6 +9,11 @@ summarised only where they produced a decision that is already recorded in `LOG.
 > repository, so it is **not** reproduced here — only the constraints it imposed are
 > restated in `PLAN.md §1–§3`. The turns below are the ones that drove implementation and
 > delivery.
+>
+> Models: all implementation work was done in OpenCode with free models only —
+> DeepSeek V4.1 Flash Free (full implementation, owner-reported) and Muse Ember 1.1
+> Free (`opencode/muse-ember-1.1-free`). No premium models (Fable/Opus-class, paid
+> ChatGPT) were used.
 
 ---
 
