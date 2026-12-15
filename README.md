@@ -84,6 +84,9 @@ docs/
   01-architecture.md    layers, file map, frame flow, state, lifecycle
   02-algorithms.md      exact metric math, thresholds, failure modes
   03-testing.md         synthetic fixtures, matrix T1–T9, calibration protocol
+  AI-PROMPTS.md         key prompts from the build session, verbatim
+  RECORDING.md          shot list and capture notes for the phone recording
+  media/                demo recording (added after capture)
   milestones/M0..M5.md  actionable runbooks with exit criteria
 ```
 
