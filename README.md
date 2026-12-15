@@ -21,8 +21,9 @@ inscription too small in frame
 **Starter planning conversation (ChatGPT):**
 <https://chatgpt.com/share/6b21257e-0150-83e9-bef1-112e131aa604>
 
-**AI model used:** coding agent **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`);
-the starter planning chat above was held in ChatGPT. Prompts are transcribed in
+**AI models used:** coding agent **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`)
+and **DeepSeek V4.1 Flash Free** for implementation support (owner-reported); the starter
+planning chat above was held in ChatGPT. Prompts are transcribed in
 [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
 
 ## Status
@@ -114,7 +115,7 @@ manual ISO/shutter control, automatic perspective correction.
 - Demo recording — Drive: <https://drive.google.com/file/d/1VEHUrqsp-_hYRuQ1j30fmwDEMdIgdiQc/view?usp=sharing>
 - Demo recording — in repo: [`docs/media/demo.mp4`](docs/media/demo.mp4) (108 s)
 - Starter planning chat (ChatGPT): <https://chatgpt.com/share/6b21257e-0150-83e9-bef1-112e131aa604>
-- AI model used: **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`) for implementation; ChatGPT for the starter planning conversation. See [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
+- AI models used: **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`) and **DeepSeek V4.1 Flash Free** (owner-reported) for implementation; ChatGPT for the starter planning conversation. See [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
 
 ## Known constraints
 
