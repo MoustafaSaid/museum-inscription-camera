@@ -1,7 +1,7 @@
 # AI prompts used for this task
 
 This file exists because the brief asks for the AI chat history, or the key prompts, *as
-they are*. Turns 2–7 are reproduced verbatim, in order. Longer assistant turns are
+they are*. Turns 2–6 are reproduced verbatim, in order. Longer assistant turns are
 summarised only where they produced a decision that is already recorded in `LOG.md §4`.
 
 > Provenance note: the original task brief (objective, constraints, budget) was given in
@@ -51,28 +51,6 @@ how much work is still and how much time did you consumed till now since startin
 if we removed the build on iphone wireless and just calculate the real time for developing suppose the build is run from first time
 ```
 
-## Turn 7 — delivery instructions (this iteration)
-
-```text
-okay now for the next 4 h i want you to commit and push the work not on one commit but on itration with addding the log and following the next
-
-
-WHAT TO SEND
-1. A Git repository.
-2. A LOG.md file. This is the part we read first. Write it as you go:
-   • What you tried, in order, and what happened
-   • Where a suggestion from an AI tool or the docs turned out wrong,
-     and how you found out
-   • What you measured (frame rate, false alarms, device used)
-   • The decisions you made and what you gave up for each
-   • What still does not work, and what you would try next
-   • If you reused code from earlier work, say what
-3. Your AI chat history or the key prompts for this task, as they are.
-4. A screen recording, under 2 minutes, of it running on your phone.
-```
-
----
-
 ## Starter conversation (ChatGPT share, 2026-12-14)
 
 The brief was preceded by a planning chat with ChatGPT. Shared transcript:
@@ -120,7 +98,6 @@ are deliberately not copied into this public repository; read them at the link a
 | Turn 2–4 | Autonomous progression through M1–M5; no scope questions were asked, so decisions were recorded in `LOG.md §4` instead of being confirmed with the user. |
 | Turn 5 | Produced the time accounting in `LOG.md §11` and exposed that the hard stop had been passed. |
 | Turn 6 | Separated tooling waste from genuine development; conclusion: ~3 h 35 m of real work, i.e. the plan's M2/M5 estimates were the problem, not only the wireless debug failure. |
-| Turn 7 | Drove the commit-by-iteration delivery, this file, `docs/RECORDING.md`, and the repository push. |
 
 ## Where AI/docs advice was wrong (detail lives in `LOG.md §6`)
 
