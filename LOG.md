@@ -172,6 +172,50 @@ recognition, no enhancement.
 - **After the fix:** zero `tilted` verdicts in the 720p session, and the soft frames read
   `severeBlur` / `blurry` as they should.
 
+### Experiment 8 — Getting Android to build and run: three separate obstacles
+
+1. **`:jni` wanted NDK 28.2.** `path_provider_android` pulls in `:jni`, whose Gradle
+   script sets `ndkVersion = flutter.ndkVersion` (28.2.13676358). That directory held only
+   `.installer` (a half-finished download from Experiment 1), so configuration failed with
+   `[CXX1101] NDK at …/28.2.13676358 did not have a source.properties file`. Pinning only
+   `:app` was not enough. The first version of the fix — a second `subprojects {}` block —
+   failed with `Cannot run Project.afterEvaluate(Action) when the project is already
+   evaluated`, because the existing block calls `evaluationDependsOn(":app")` and so
+   evaluates `:app` immediately. Moving the override before `evaluationDependsOn(":app")`
+   inside the same block fixed it.
+2. **Stale Gradle lock after the disk-full crash.** `Could not create service of type
+   ExecutionHistoryStore … already been locked by this process`. Killing the daemon and
+   deleting `android/.gradle` cleared it.
+3. **Release lint crashes on AGP 9.3.1.** `lintVitalAnalyzeRelease` for
+   `camera_android_camerax` dies with `NoSuchMethodError: java.util.List.removeLast` in
+   `CommentDetector` while parsing generated `AnalyzerProxyApi.java`. This is a tooling
+   bug in a dependency's generated source, not in our code; release lint is disabled in
+   `android/app/build.gradle.kts` with a comment, and `flutter analyze` + tests still gate
+   Dart changes.
+
+**Observed:**
+
+- **Release APK** (16.8 MB, arm64): installs and runs on the Pixel 8 Pro API 35 emulator
+  (arm64 host). Log: `[camera] frame format: yuv420 · 1280×720 · 3 planes` (strides
+  1280/640/640), `[quality] #1 480x270 mean=87 p95=127 clipHi=0.0% lapVar=431 std=32
+  glare=0.0% tilt=0.3°/0.77 ready score=84 capture=yes took=17362µs`. No crash.
+  Release is not debuggable, so `run-as` cannot pull the CSV.
+- **Debug APK** (earlier session): `yuv420 · 640×480 · 3 planes` (strides 640/320/320),
+  ROI 448×336, first-frame line `ready score=94 took=649259µs` (debug JIT warm-up).
+- **Profile APK** (65.2 MB) builds, but on the emulator its runtime was unreliable: the
+  first launch died with `IllegalArgumentException: Unsupported value:
+  'androidx.camera.lifecycle.ProcessCameraProvider'` from the camera plugin's Pigeon
+  codec, and a later launch never produced a camera frame and wedged the emulator
+  (`adb screencap` hung). Not diagnosed; could not be checked on a real Android handset
+  because none is attached.
+- **Disk pressure** remained part of every build: at one point 270 MiB free and the release
+  build failed with `No space left on device`; `build/`, `~/.gradle/caches/transforms-4`
+  and Xcode `ModuleCache.noindex` were removed to recover ~3.7 GB.
+
+**Conclusion:** Android compiles in debug/release/profile, and release runs end-to-end on
+the emulator with the same analyzer as iOS. No Android AOT latency on real hardware is
+claimed; the 17 ms figure is an emulator on a desktop CPU with a synthetic camera.
+
 ### Threshold changes
 
 | Date | Threshold | Old → new | Evidence | Side effect |
@@ -216,8 +260,9 @@ recognition, no enhancement.
 |---|---|---|
 | Analysis rate | 3–5 FPS | **4.1–4.3 FPS** on the iPhone (session log, 5 FPS ceiling) |
 | Latency p50 / p95 | < 150 ms | iPhone AOT at 720p: **13.0 / 14.6 ms**. At 480p: 18.4 / 20.9 ms (detailed), 10.2 / 11.2 ms (flat). Host JIT: 3.1 / 3.3 ms |
-| Source frame | — | iOS `bgra8888` **720×1280** (`ResolutionPreset.high`); Android `yuv420` unmeasured |
-| ROI / analysis size | ≤ 480 px long edge | **270×480** (70 % center crop of 720×1280) |
+| Source frame | — | iOS `bgra8888` **720×1280** (`ResolutionPreset.high`); Android emulator `yuv420` **1280×720** (release) and **640×480** (debug) |
+| ROI / analysis size | ≤ 480 px long edge | iOS **270×480**, Android emulator **480×270** (70 % center crop) |
+| Android emulator, release AOT | — | first-frame analysis 17.4 ms, `ready score=84` (desktop CPU, synthetic camera; **not** a handset number) |
 | Dropped frames | not queued | frames inside the 200 ms window are counted and discarded |
 | Memory | flat over 2 min | not measured (no `--console`/VM service); 75-frame session showed no latency drift |
 
@@ -248,18 +293,21 @@ recognition, no enhancement.
 
 ## 10. Final status
 
-- **Works:** pure-Dart analyzer and decision engine (53 tests); live preview, framing
+- **Works:** pure-Dart analyzer and decision engine (54 tests); live preview, framing
   guide, one-instruction guidance, five indicators and the 3-frame capture gate on iOS;
-  Android debug APK builds; iOS profile build installs and launches on the iPhone.
+  Android release APK builds and runs on the emulator (`yuv420` 720p, ROI 480×270);
+  Android debug/profile APKs build; iOS profile build installs and launches on the iPhone.
 - **Partially works:** on-device tuning — real latency, frame size, rate and verdicts are
   now recorded from the phone (session CSV), but the phone was never aimed at an
   inscription, so thresholds are still the uncalibrated defaults and T1–T9 are unrun.
 - **Doesn't work:** `flutter run` (debug or profile) over the wireless link (VM service
-  unreachable); no Android handset attached; saved captures go to the app's temporary
-  directory, not the photo library.
+  unreachable); Android profile builds crashed or stalled on the emulator (release works,
+  no handset to check); no Android handset attached; saved captures go to the app's
+  temporary directory, not the photo library.
 - **Would do next with more time:** USB debugging session for hot reload and device
-  latency/memory numbers; calibration from real stone under museum light; save to the
-  photo library; P2 reflection temporal evidence and local-contrast tiling.
+  latency/memory numbers; Android handset run; calibrate from real stone under museum
+  light; save to the photo library; P2 reflection temporal evidence and local-contrast
+  tiling.
 
 ## 11. Time accounting
 

@@ -19,9 +19,11 @@ without evidence.
 ## Tasks
 
 - [ ] `flutter run --release` (or `--profile`) on the Android phone; record model + OS version in `LOG.md §2`
+  - partial: no Android handset; release APK ran on the Pixel 8 Pro API 35 emulator (LOG.md §5, Experiment 8)
 - [x] iOS smoke test on the iPhone: preview, analysis rows and session CSV recorded
       (`LOG.md §5`, Experiment 6–7). Permission prompt not re-triggered after first grant
-- [ ] Confirm both platforms share one analyzer: no `Platform.isAndroid` checks inside `data/` or `domain/`
+- [x] Confirm both platforms share one analyzer: no `Platform.isAndroid` checks inside `data/` or `domain/`
+      (one format-group check in `camera_service.dart`, none in the analyzer/engine)
 - [ ] Confirm the real carved/embossed subject (coin, plaque, carved wood/stone)
 - [ ] Run T1–T9 from `docs/03-testing.md §4`, one row per test in `LOG.md`
 - [ ] Run the false-positive probes; if any fail, record it as a limitation — do not hide it

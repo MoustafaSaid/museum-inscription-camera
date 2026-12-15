@@ -22,10 +22,10 @@ inscription too small in frame
 | Environment baseline | verified, Flutter upgraded 3.44.6 → 3.50.3 |
 | App implementation | **M0–M4 complete**: preview, analyzer, decision engine, guidance, capture gate |
 | iPhone measurements | 720p stream, ROI 270×480, 4.3 analyses/s, p50 13 ms / p95 15 ms |
-| Tests | 53 passing (`flutter test`), `flutter analyze` clean |
+| Tests | 54 passing (`flutter test`), `flutter analyze` clean |
 | iOS build + install | verified on iPhone 15 Pro Max (iOS 27.2.1, Xcode 16.2) |
 | iOS on-screen validation | **pending** — wireless debug session cannot attach; see `LOG.md §5` |
-| Android | debug APK builds; no handset attached, emulator keyguard is wedged |
+| Android | release APK builds and runs on the Pixel 8 Pro API 35 emulator (`yuv420` 720p, ROI 480×270, 17 ms emulator AOT); profile launch was flaky on the emulator; no Android handset attached |
 
 ## How it works (design intent)
 
