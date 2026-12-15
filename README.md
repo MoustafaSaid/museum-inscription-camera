@@ -14,6 +14,17 @@ glare through glass · low stone-to-text contrast · clipping
 inscription too small in frame
 ```
 
+**Demo recording (108 s, on the iPhone):**
+[Google Drive original](https://drive.google.com/file/d/1VEHUrqsp-_hYRuQ1j30fmwDEMdIgdiQc/view?usp=sharing)
+· [copy in this repo](docs/media/demo.mp4)
+
+**Starter planning conversation (ChatGPT):**
+<https://chatgpt.com/share/6b21257e-0150-83e9-bef1-112e131aa604>
+
+**AI model used:** coding agent **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`);
+the starter planning chat above was held in ChatGPT. Prompts are transcribed in
+[`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
+
 ## Status
 
 | Area | State |
@@ -97,6 +108,13 @@ docs/
 
 OCR/transcription, material classification, ML quality models, backend inference,
 manual ISO/shutter control, automatic perspective correction.
+
+## Links
+
+- Demo recording — Drive: <https://drive.google.com/file/d/1VEHUrqsp-_hYRuQ1j30fmwDEMdIgdiQc/view?usp=sharing>
+- Demo recording — in repo: [`docs/media/demo.mp4`](docs/media/demo.mp4) (108 s)
+- Starter planning chat (ChatGPT): <https://chatgpt.com/share/6b21257e-0150-83e9-bef1-112e131aa604>
+- AI model used: **Muse Ember 1.1 Free** (`opencode/muse-ember-1.1-free`) for implementation; ChatGPT for the starter planning conversation. See [`docs/AI-PROMPTS.md`](docs/AI-PROMPTS.md).
 
 ## Known constraints
 
