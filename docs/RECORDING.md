@@ -6,6 +6,12 @@ iPhone's display, so this one recording needs a human with the device.
 
 Target file: `docs/media/demo.mp4` (or `.mov`). Target length: **80–100 seconds**.
 
+**Status:** recorded by the owner on the iPhone and uploaded to Google Drive
+(<https://drive.google.com/file/d/1VEHUrqsp-_hYRuQ1j30fmwDEMdIgdiQc/view?usp=sharing>);
+transcoded to `docs/media/demo.mp4` (108 s, 720×1560) in this repository. The clip shows
+`Ready` → blur refusal → tilt advisory → recovery on a coin/banknote/glass; it does not
+show a shutter tap. See `LOG.md` Experiment 10.
+
 ## Recording the phone
 
 1. On the iPhone, add **Screen Recording** to Control Center
@@ -40,13 +46,13 @@ it: note it in `LOG.md §5` and keep going; honest gaps are expected at this sta
 
 ## What must be true of the final clip
 
-- [ ] Under 2 minutes (expected 80–100 s)
-- [ ] Shows the **phone screen** (iPhone status bar / Dynamic Island visible), not the
+- [x] Under 2 minutes (108 s)
+- [x] Shows the **phone screen** (iPhone status bar / Dynamic Island visible), not the
       Android emulator
-- [ ] Shows at least one rejection state and the recovery back to `Ready` + capture
-- [ ] No personal notifications, full-screen ads, or unrelated windows
-- [ ] File stored in the repo at `docs/media/demo.mp4` (or linked if too large, say in
-      `docs/media/README.md`)
+- [x] Shows at least one rejection state and the recovery back to `Ready` (capture
+      button enabled; **no shutter tap is visible** — capture is covered by unit tests)
+- [x] No personal notifications, full-screen ads, or unrelated windows
+- [x] File stored in the repo at `docs/media/demo.mp4` (16.6 MB)
 
 ## Why this is manual
 

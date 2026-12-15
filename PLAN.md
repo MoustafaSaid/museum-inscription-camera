@@ -188,13 +188,13 @@ an isolate. Both are documented fallbacks, not pre-emptive complexity.
 
 ## 11. Deliverables
 
-- [ ] Flutter app (`lib/`), analyzer + engine separated and unit-tested
-- [ ] `test/` suite with synthetic fixtures, green
-- [ ] `tool/calibrate.dart` offline metrics harness
-- [ ] `PLAN.md`, `LOG.md`, `README.md`, `docs/`
-- [ ] Git history with incremental commits
-- [ ] Screen recording (< 2 min) on the phone, including a deliberate failure case
-- [ ] Known-limitations section, written honestly
+- [x] Flutter app (`lib/`), analyzer + engine separated and unit-tested
+- [x] `test/` suite with synthetic fixtures, green (54 tests)
+- [x] `tool/calibrate.dart` offline metrics harness
+- [x] `PLAN.md`, `LOG.md`, `README.md`, `docs/`
+- [x] Git history with incremental commits (from 2026-12-15 13:18)
+- [x] Screen recording (< 2 min) on the phone, including a deliberate failure case (`docs/media/demo.mp4`, 108 s)
+- [x] Known-limitations section, written honestly (`LOG.md §8`, `docs/ACCEPTANCE.md` gaps)
 
 ## 12. Open decisions (need owner input)
 

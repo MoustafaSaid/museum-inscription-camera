@@ -24,8 +24,10 @@ inscription too small in frame
 | iPhone measurements | 720p stream, ROI 270×480, 4.3 analyses/s, p50 13 ms / p95 15 ms |
 | Tests | 54 passing (`flutter test`), `flutter analyze` clean |
 | iOS build + install | verified on iPhone 15 Pro Max (iOS 27.2.1, Xcode 16.2) |
-| iOS on-screen validation | **pending** — wireless debug session cannot attach; see `LOG.md §5` |
+| iOS on-screen validation | partially — session CSV + on-phone demo recorded; wireless debug session cannot attach; see `LOG.md §5` |
 | Android | release APK builds and runs on the Pixel 8 Pro API 35 emulator (`yuv420` 720p, ROI 480×270, 17 ms emulator AOT); profile launch was flaky on the emulator; no Android handset attached |
+| Demo recording | [`docs/media/demo.mp4`](docs/media/demo.mp4) — 108 s on the iPhone (Ready → blur refusal → tilt advisory → Ready; no shutter tap) |
+| Acceptance map | [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md) — every plan criterion mapped to evidence or an honest gap |
 
 ## How it works (design intent)
 
@@ -85,8 +87,9 @@ docs/
   02-algorithms.md      exact metric math, thresholds, failure modes
   03-testing.md         synthetic fixtures, matrix T1–T9, calibration protocol
   AI-PROMPTS.md         key prompts from the build session, verbatim
+  ACCEPTANCE.md         acceptance criteria mapped to evidence / gaps
   RECORDING.md          shot list and capture notes for the phone recording
-  media/                demo recording (added after capture)
+  media/demo.mp4        108 s on-phone demo recording
   milestones/M0..M5.md  actionable runbooks with exit criteria
 ```
 
