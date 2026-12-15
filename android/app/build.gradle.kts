@@ -39,6 +39,16 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    lint {
+        // AGP 9.3.1's lint crashes while parsing the generated
+        // camera_android_camerax Pigeon source (`NoSuchMethodError:
+        // java.util.List.removeLast`). Release lint is disabled; `flutter analyze`
+        // and the test suite still gate the Dart code, and `:app:lint` can be run
+        // manually on an AGP version where the detector does not crash.
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
 }
 
 kotlin {
