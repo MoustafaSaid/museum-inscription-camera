@@ -229,6 +229,20 @@ recognition, no enhancement.
 the emulator with the same analyzer as iOS. No Android AOT latency on real hardware is
 claimed; the 17 ms figure is an emulator on a desktop CPU with a synthetic camera.
 
+### Experiment 9 — Re-verification of the final build on the iPhone (delivery window)
+
+- **Scenario:** fresh install of the final profile build (`8de6eda` code) launched via
+  `devicectl`; 50-frame session written to `Documents/quality_session.csv` and pulled.
+- **Observed:** 50 rows / 11.4 s = **4.37 rows/s**; ROI **270×480**; latency p50 **13.3 ms**,
+  p95 **15.5 ms**. Verdicts: 17 `ready`, 16 `severeBlur`, 5 `dark`, 3 `blurry`, 5
+  `slightTilt`. Capture enabled on 22 frames; max streak 8.
+- **Gate consistency check:** every `ready` frame allowed capture; all 5 non-ready frames
+  with capture enabled are `slightTilt` (advisory by design, scores 83–96). No `tilted`
+  headline appeared in this sample.
+- **Conclusion:** the same behaviour measured in Experiment 7 persists on a fresh
+  install. This is still not an inscription test — the phone was aimed at whatever was
+  in front of it.
+
 ### Threshold changes
 
 | Date | Threshold | Old → new | Evidence | Side effect |
@@ -349,6 +363,9 @@ spent and still incomplete). The wireless VM-service failure also taxed every la
 iteration because it removed hot reload and device logs.
 
 ## 12. Submission map
+
+Commit history of this delivery repository starts at **13:18 on 2026-12-15**; earlier
+exploration from the 3 h 20 m build is summarised in §5 (Experiments 1–7).
 
 | Deliverable | Where |
 |---|---|
