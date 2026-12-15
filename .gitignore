@@ -43,3 +43,4 @@ calibration-report.csv
 recordings/
 *.mp4
 *.mov
+!docs/media/demo.mp4

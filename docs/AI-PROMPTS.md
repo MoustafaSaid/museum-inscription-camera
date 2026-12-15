@@ -73,6 +73,46 @@ WHAT TO SEND
 
 ---
 
+## Starter conversation (ChatGPT share, 2026-12-14)
+
+The brief was preceded by a planning chat with ChatGPT. Shared transcript:
+
+<https://chatgpt.com/share/6b21257e-0150-83e9-bef1-112e131aa604>
+
+The starter message, verbatim:
+
+```text
+Okay let's make a draft for this plan first. I want you to search for factors that
+affect the photos like iso, white balance, contrast, when someone is shooting from a
+glass or something at museum, what all factors that affect the quality of the photo.
+And then also search what libraries, what or packages from PubDev we can use that will
+iterate and help us go fast. Is there something we have to do native? Or all things
+will be fine with only Flutter. Also number three what we should focus on when do
+what. For example, if I shooting a stone what's supposed to be high, white balance
+and ISO the contrast So the algorithm we will follow in other situation where we're
+shooting a glass so when lighting or the flash is on, to reflect on camera back so it
+affect. So we have to plan what to do. Okay, so we can do it. How to do that also in a
+live while shooting. So we detect the issue and how we would tell the user while using
+our application. those all took in your mind, so and how to test this and also plan
+this to take the three to three and a half hours not more than that even not finished
+but conceptually and as planning what we will go through and if we want to have more
+options or how to iterate on this, some enhancement in the algorithm or the structure
+or architecture overall, I also want you to take this in your mind.
+```
+
+Followed by:
+
+```text
+So i can use the above as a plan.md and start building it
+```
+
+The shared page also contains personal recruiting correspondence (sender, email, CV
+notes) and the ChatGPT reply attempt failed to load in the public share. Those parts
+are deliberately not copied into this public repository; read them at the link above.
+`PLAN.md` is this repository's rewrite of the resulting plan.
+
+---
+
 ## What each prompt changed
 
 | Prompt | Effect |
