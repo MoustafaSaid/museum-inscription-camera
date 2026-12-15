@@ -39,11 +39,20 @@ recognition, no enhancement.
 - **Alternatives rejected:** `iris_camera` (unverified publisher, old release),
   custom MethodChannel (no P0 need), `camera_web` (no image stream).
 - **Limitations:** no ISO/shutter metadata; no guaranteed manual focus/WB.
+- **Gave up:** full sensor-resolution stills (the stream preset is the still size; a
+  separate photo session is P2), flash control, and native per-platform tuning. Chosen
+  because a single analyzer over both platforms was worth more than still quality at
+  this stage.
 
 ### 4.2 Analysis engine
 
 - Pure Dart on the luma plane. Analyzer returns `QualityMetrics`; the engine turns it
   into a verdict. See `docs/02-algorithms.md`.
+- **Gave up:** OpenCV's optimised filters and (for now) any learned quality model, OCR
+  text-region detection, perspective correction and multi-frame reflection tracking.
+  Accepted consequence: thresholds are placeholders and can misread smooth or shiny
+  surfaces; that trade was preferred to a native dependency that might not build in the
+  time box.
 
 | Metric | Algorithm | Initial threshold | Calibrated? | False positives seen |
 |---|---|---|---|---|
@@ -62,6 +71,10 @@ recognition, no enhancement.
 - Generation counter drops results computed before a stream restart.
 - One primary message + one secondary; capture requires 3 consecutive good frames and
   no blocking warning.
+- **Gave up:** Cubit/BLoC (the dependency remains in `pubspec.yaml` for a later P1, but
+  is unused in P0), per-frame widget rebuilds, and a separate state class per screen.
+  Keeping the pipeline in the screen made the hot path easy to audit; the cost is that
+  the state machine is tested through widget tests rather than pure bloc tests.
 
 ## 5. Experiments
 
